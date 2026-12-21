@@ -1,0 +1,9 @@
+name: hospital_prices
+version: "1.0"
+profile: hospital_prices
+models:
+  hospital_prices:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

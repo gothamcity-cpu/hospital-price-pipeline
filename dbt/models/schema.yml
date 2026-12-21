@@ -1,0 +1,23 @@
+version: 2
+sources:
+  - name: hospital
+    tables:
+      - name: rates
+models:
+  - name: stg_rates
+    columns:
+      - name: hospital_name
+        data_tests: [not_null]
+      - name: payer_name_clean
+        data_tests: [not_null]
+      - name: negotiated_rate
+        data_tests: [not_null]
+      - name: setting
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [inpatient, outpatient, both]
+  - name: payer_prices
+    columns:
+      - name: lowest_rate
+        data_tests: [not_null]

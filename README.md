@@ -30,3 +30,12 @@ into one BigQuery table.
 2. pip install pandas pyarrow
 3. Set your own project ID in load.sh
 4. bash load.sh
+
+## dbt models
+- **stg_rates** (view): flags rates above cash and rates equal to full price
+- **payer_prices** (table): one row per hospital, service, setting and payer
+- **7 tests:** missing values, allowed settings, payer spelling and
+  both hospitals present
+
+Set your own project ID in dbt/profiles.yml, then run from the dbt folder:
+`dbt build --project-dir . --profiles-dir .`

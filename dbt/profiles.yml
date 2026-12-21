@@ -1,0 +1,10 @@
+hospital_prices:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: hospital-prices-1221094328
+      dataset: hospital_dbt
+      location: US
+      threads: 4
