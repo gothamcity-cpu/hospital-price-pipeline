@@ -39,3 +39,9 @@ into one BigQuery table.
 
 Set your own project ID in dbt/profiles.yml, then run from the dbt folder:
 `dbt build --project-dir . --profiles-dir .`
+
+## Scheduling (Airflow)
+`airflow/hospital_prices.py` runs weekly:
+check raw files -> pipeline.py -> BigQuery load -> dbt build.
+Each task retries twice, and a failure stops the steps after it.
+Replace `__PATH__` with your shell's PATH before copying it to your DAGs folder.
